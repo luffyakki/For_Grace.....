@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140b17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Happy Birthday, Your Majesty</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<div class="controls">
+  <button type="button" id="soundBtn" aria-label="Play music" aria-pressed="false">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <button type="button" id="fullBtn" aria-label="Fullscreen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+  </button>
+</div>
+<nav class="pages" aria-label="Pages"></nav>
+
+<main id="scroller">
+
+  <section class="scene s-gate" data-garden="gate" aria-label="Invitation">
+    <canvas class="depth" aria-hidden="true"></canvas>
+    <canvas class="garden" aria-hidden="true"></canvas>
+    <div class="words">
+      <h1>A small celebration<br>awaits, <em>Your Grace.</em></h1>
+      <button type="button" class="primary" id="beginBtn" aria-label="Open your invitation">
+        <span class="label">Open your invitation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>
+      </button>
+      <p class="hint" aria-hidden="true">Scroll down</p>
+    </div>
+  </section>
+
+  <section class="scene s-greet" data-garden="greet" aria-label="Birthday greeting">
+    <div class="moon" aria-hidden="true"></div>
+    <canvas class="garden" aria-hidden="true"></canvas>
+    <div class="words">
+      <h2 class="script"><span>Happy Birthday,</span><span>Your Majesty.</span></h2>
+      <p class="lead">To my Queen, whose grace and presence<br>illuminate every day.</p>
+    </div>
+    <button type="button" class="next">Read your letter</button>
+  </section>
+
+  <section class="scene s-letter" data-garden="letter" aria-label="Birthday letter">
+    <canvas class="garden" aria-hidden="true"></canvas>
+    <article class="paper">
+      <p class="salute">Your Grace,</p>
+      <p>On this special day, may your year be as resilient, vibrant and bright as the winter plum blossoms.</p>
+      <p>Your quiet strength, warmth and effortless presence have a way of making ordinary moments feel a little more beautiful.</p>
+      <p>Wishing you a birthday filled with peace, joy, and the gentle celebration you truly deserve.</p>
+      <p class="sign">With warmest wishes,<b>Always</b></p>
+    </article>
+    <button type="button" class="next">One more thing</button>
+  </section>
+
+  <section class="scene s-seal" data-garden="seal" aria-label="Sealed blessing">
+    <canvas class="garden" aria-hidden="true"></canvas>
+    <p class="prompt">A sealed note, for you alone.<span>Break the seal to open it.</span></p>
+    <div class="stage">
+      <div class="envelope">
+        <div class="env-back"></div>
+        <div class="env-slip"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <button type="button" class="wax" id="waxBtn" aria-label="Break the wax seal">
+          <span class="half l"></span><span class="half r"></span>
+        </button>
+      </div>
+      <div class="blessing" aria-live="polite">
+        <h3 class="script">Endless Grace</h3>
+        <p>May every season bloom brightly around you, bringing laughter, serene mornings, and dreams that unfold beautifully.</p>
+        <p>May the coming year bring you gentle joy.</p>
+        <p class="script small">Happy Birthday, My Queen.</p>
+        <button type="button" class="plain" id="againBtn">Celebrate again from the start</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script src="song/list.js"></script>
+<script src="scene3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
